@@ -1,10 +1,102 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Printer, PenTool, Gift, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Printer, PenTool, Gift, CheckCircle2, Star, Quote, ShieldCheck, Zap, Target, Users, Calendar, User } from "lucide-react";
 import { motion } from "framer-motion";
 import printingImg from "@/assets/images/printing.png";
 import designingImg from "@/assets/images/designing.png";
 import giftsImg from "@/assets/images/corporate-gifts.png";
+import blogHeroImg from "@/assets/images/blog-hero.png";
+import blogGiftsImg from "@/assets/images/blog-gifts.png";
 import { Link } from "wouter";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+
+const testimonials = [
+  {
+    name: "Sarah Jenkins",
+    role: "Marketing Director",
+    company: "TechFlow Solutions",
+    content: "MYBD transformed our corporate gifting strategy. The quality of the merchandise and the custom packaging exceeded our expectations. Highly recommended!",
+    rating: 5,
+  },
+  {
+    name: "Michael Chen",
+    role: "Founder & CEO",
+    company: "Innovate Inc",
+    content: "The printing quality for our large format banners was spectacular. They delivered exactly on time for our big industry tradeshow. Fantastic partner to work with.",
+    rating: 5,
+  },
+  {
+    name: "Emily Rodriguez",
+    role: "Event Coordinator",
+    company: "Summit Events",
+    content: "I've worked with many print shops, but MYBD's attention to detail and customer service sets them apart. They are my go-to for all our event materials.",
+    rating: 5,
+  },
+  {
+    name: "David Kim",
+    role: "Operations Manager",
+    company: "Global Logistics",
+    content: "Fast, reliable, and exceptional quality. The bespoke graphic design work they did for our rebranding was fresh and exactly what we were looking for.",
+    rating: 5,
+  }
+];
+
+const coreValues = [
+  {
+    title: "Uncompromising Quality",
+    description: "We utilize state-of-the-art technology and premium materials to ensure every project meets our rigorous standards.",
+    icon: <ShieldCheck className="w-8 h-8 text-primary" />
+  },
+  {
+    title: "Speed & Efficiency",
+    description: "We understand business moves fast. Our optimized workflows allow us to meet tight deadlines without sacrificing quality.",
+    icon: <Zap className="w-8 h-8 text-secondary" />
+  },
+  {
+    title: "Precision",
+    description: "From color matching to die-cutting, we obsess over the details so your brand is represented exactly as intended.",
+    icon: <Target className="w-8 h-8 text-primary" />
+  },
+  {
+    title: "Client Partnership",
+    description: "We view our clients as long-term partners, providing dedicated support and expert advice at every step.",
+    icon: <Users className="w-8 h-8 text-secondary" />
+  }
+];
+
+const recentBlogs = [
+  {
+    title: "The Impact of Print Marketing in a Digital World",
+    excerpt: "Why tangible marketing materials still hold massive value for your brand identity and how to leverage them effectively.",
+    category: "Printing",
+    date: "Oct 24, 2024",
+    image: blogHeroImg,
+    author: "Sarah Jenkins"
+  },
+  {
+    title: "Choosing the Right Paper Stock for Business Cards",
+    excerpt: "A comprehensive guide to understanding paper weights, finishes, and textures to make the best first impression.",
+    category: "Design",
+    date: "Oct 18, 2024",
+    image: printingImg,
+    author: "Mike Torres"
+  },
+  {
+    title: "Top 5 Corporate Gifting Trends for the Holidays",
+    excerpt: "Discover what companies are gifting this year to stand out, show appreciation, and boost employee morale.",
+    category: "Gifting",
+    date: "Oct 12, 2024",
+    image: blogGiftsImg,
+    author: "Emily Chen"
+  },
+  {
+    title: "How to Design for Large Format Prints",
+    excerpt: "Tips and tricks for ensuring your banners and trade show displays look crisp and professional from a distance.",
+    category: "Design",
+    date: "Oct 05, 2024",
+    image: designingImg,
+    author: "Alex Wong"
+  }
+];
 
 export default function Home() {
   return (
@@ -145,6 +237,156 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Core Values Carousel */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-end mb-12">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl md:text-4xl font-bold font-poppins mb-4">Our Core Values</h2>
+              <p className="text-gray-600 text-lg">The principles that guide our work and our relationships with clients.</p>
+            </div>
+          </div>
+          
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full relative"
+          >
+            <CarouselContent className="-ml-4">
+              {coreValues.map((value, index) => (
+                <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                  <div className="h-full bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                    <div className="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center mb-6 border border-gray-100">
+                      {value.icon}
+                    </div>
+                    <h3 className="text-xl font-bold font-poppins mb-3">{value.title}</h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      {value.description}
+                    </p>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <div className="absolute -top-16 right-16 flex gap-2">
+              <CarouselPrevious className="relative inset-0 translate-y-0 h-10 w-10 border-gray-200 hover:bg-primary hover:text-white" />
+              <CarouselNext className="relative inset-0 translate-y-0 h-10 w-10 border-gray-200 hover:bg-primary hover:text-white" />
+            </div>
+          </Carousel>
+        </div>
+      </section>
+
+      {/* Testimonials Carousel */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-end mb-12">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl md:text-4xl font-bold font-poppins mb-4">Client Testimonials</h2>
+              <p className="text-gray-600 text-lg">Don't just take our word for it. Here's what our partners have to say.</p>
+            </div>
+          </div>
+
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full relative"
+          >
+            <CarouselContent className="-ml-4">
+              {testimonials.map((testimonial, index) => (
+                <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                  <div className="h-full bg-gray-50 p-8 rounded-3xl border border-gray-100 flex flex-col relative">
+                    <Quote className="absolute top-8 right-8 w-12 h-12 text-gray-200 opacity-50" />
+                    <div className="flex text-secondary mb-6">
+                      {[...Array(testimonial.rating)].map((_, i) => (
+                        <Star key={i} className="w-5 h-5 fill-current" />
+                      ))}
+                    </div>
+                    <p className="text-gray-700 italic mb-8 flex-1 leading-relaxed text-lg z-10 relative">
+                      "{testimonial.content}"
+                    </p>
+                    <div className="flex items-center gap-4 mt-auto">
+                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary text-lg">
+                        {testimonial.name.charAt(0)}
+                      </div>
+                      <div>
+                        <h4 className="font-bold font-poppins text-[#1f1e1c]">{testimonial.name}</h4>
+                        <p className="text-sm text-gray-500">{testimonial.role}, {testimonial.company}</p>
+                      </div>
+                    </div>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <div className="absolute -top-16 right-16 flex gap-2">
+              <CarouselPrevious className="relative inset-0 translate-y-0 h-10 w-10 border-gray-200 hover:bg-primary hover:text-white" />
+              <CarouselNext className="relative inset-0 translate-y-0 h-10 w-10 border-gray-200 hover:bg-primary hover:text-white" />
+            </div>
+          </Carousel>
+        </div>
+      </section>
+
+      {/* Blogs Carousel */}
+      <section className="py-24 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-end mb-12">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl md:text-4xl font-bold font-poppins mb-4">Latest Insights</h2>
+              <p className="text-gray-600 text-lg">Stay updated with the latest trends in printing and corporate gifting.</p>
+            </div>
+            <Link href="/blog">
+              <Button variant="outline" className="hidden md:flex rounded-full text-primary border-primary/20 hover:bg-primary/5">
+                View All Articles
+              </Button>
+            </Link>
+          </div>
+
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full relative"
+          >
+            <CarouselContent className="-ml-4">
+              {recentBlogs.map((post, index) => (
+                <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                  <div className="h-full bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 group flex flex-col">
+                    <div className="aspect-[4/3] overflow-hidden">
+                      <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                    </div>
+                    <div className="p-8 flex flex-col flex-1">
+                      <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+                        <span className="bg-primary/10 text-primary font-medium px-3 py-1 rounded-full text-xs">{post.category}</span>
+                        <span className="flex items-center gap-1.5 text-xs"><Calendar className="w-3.5 h-3.5" /> {post.date}</span>
+                      </div>
+                      <h3 className="text-xl font-bold font-poppins mb-3 group-hover:text-primary transition-colors line-clamp-2">{post.title}</h3>
+                      <p className="text-gray-600 mb-6 leading-relaxed line-clamp-3 text-sm flex-1">
+                        {post.excerpt}
+                      </p>
+                      <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
+                        <div className="flex items-center gap-2 text-sm text-gray-600 font-medium">
+                          <User className="w-4 h-4" /> {post.author}
+                        </div>
+                        <span className="inline-flex items-center text-primary font-medium group-hover:translate-x-1 transition-transform cursor-pointer">
+                          <ArrowRight className="w-5 h-5" />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <div className="absolute -top-16 right-16 flex gap-2">
+              <CarouselPrevious className="relative inset-0 translate-y-0 h-10 w-10 border-gray-200 hover:bg-primary hover:text-white" />
+              <CarouselNext className="relative inset-0 translate-y-0 h-10 w-10 border-gray-200 hover:bg-primary hover:text-white" />
+            </div>
+          </Carousel>
         </div>
       </section>
 
