@@ -12,18 +12,38 @@ import CorporateGifts from "@/pages/CorporateGifts";
 import FAQs from "@/pages/FAQs";
 import Blog from "@/pages/Blog";
 import ContactUs from "@/pages/ContactUs";
+import AdminDashboard from "@/pages/admin/Dashboard";
+import AdminLogin from "@/pages/admin/Login";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home}/>
-      <Route path="/about" component={AboutUs}/>
-      <Route path="/products" component={Products}/>
-      <Route path="/corporate-gifts" component={CorporateGifts}/>
-      <Route path="/faqs" component={FAQs}/>
-      <Route path="/blog" component={Blog}/>
-      <Route path="/contact" component={ContactUs}/>
-      <Route component={NotFound} />
+      <Route path="/admin/login" component={AdminLogin}/>
+      <Route path="/admin/*" component={AdminDashboard}/>
+      <Route path="/">
+        <Layout><Home/></Layout>
+      </Route>
+      <Route path="/about">
+        <Layout><AboutUs/></Layout>
+      </Route>
+      <Route path="/products">
+        <Layout><Products/></Layout>
+      </Route>
+      <Route path="/corporate-gifts">
+        <Layout><CorporateGifts/></Layout>
+      </Route>
+      <Route path="/faqs">
+        <Layout><FAQs/></Layout>
+      </Route>
+      <Route path="/blog">
+        <Layout><Blog/></Layout>
+      </Route>
+      <Route path="/contact">
+        <Layout><ContactUs/></Layout>
+      </Route>
+      <Route>
+        <Layout><NotFound/></Layout>
+      </Route>
     </Switch>
   );
 }
@@ -32,10 +52,8 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Layout>
-          <Toaster />
-          <Router />
-        </Layout>
+        <Toaster />
+        <Router />
       </TooltipProvider>
     </QueryClientProvider>
   );
