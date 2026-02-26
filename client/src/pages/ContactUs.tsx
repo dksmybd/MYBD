@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function ContactUs() {
@@ -34,9 +34,9 @@ export default function ContactUs() {
                   <div>
                     <h3 className="text-xl font-bold font-poppins mb-2">Our Office</h3>
                     <p className="text-gray-600 leading-relaxed">
-                      123 Corporate Avenue<br />
-                      Business District<br />
-                      City 10001, Country
+                      Plot 704, 92, Aashirwad Apartments<br />
+                      IP Extension<br />
+                      Delhi - 110 092
                     </p>
                   </div>
                 </div>
@@ -48,8 +48,8 @@ export default function ContactUs() {
                   <div>
                     <h3 className="text-xl font-bold font-poppins mb-2">Phone</h3>
                     <p className="text-gray-600 leading-relaxed">
-                      Sales: +1 (555) 123-4567<br />
-                      Support: +1 (555) 987-6543
+                      Sales: +91 8287308878<br />
+                      Support: +91 8287308878
                     </p>
                   </div>
                 </div>
@@ -61,8 +61,20 @@ export default function ContactUs() {
                   <div>
                     <h3 className="text-xl font-bold font-poppins mb-2">Email</h3>
                     <p className="text-gray-600 leading-relaxed">
-                      Quotes: quotes@printandgift.com<br />
-                      General: hello@printandgift.com
+                      Quotes: Info@mybd.in<br />
+                      General: Info@mybd.in
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-6">
+                  <div className="w-14 h-14 bg-primary/10 text-primary rounded-2xl flex items-center justify-center shrink-0">
+                    <Globe className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold font-poppins mb-2">Website</h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      <a href="https://www.mybd.in" className="hover:text-primary transition-colors">www.mybd.in</a>
                     </p>
                   </div>
                 </div>

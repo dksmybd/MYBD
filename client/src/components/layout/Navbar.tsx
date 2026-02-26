@@ -27,9 +27,8 @@ export function Navbar() {
                 <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
                   <div className="w-4 h-4 bg-secondary rounded-sm rotate-45 transform" />
                 </div>
-                <span className="text-foreground">Print</span>
-                <span className="text-primary">&</span>
-                <span className="text-secondary">Gift</span>
+                <span className="text-foreground">MY</span>
+                <span className="text-secondary">BD</span>
               </span>
             </Link>
           </div>

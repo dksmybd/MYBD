@@ -18,7 +18,7 @@ export default function AboutUs() {
                 More than just a printing company.
               </h1>
               <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-                Print & Gift Co. was founded with a simple mission: to help businesses communicate their brand identity flawlessly through exceptional physical materials.
+                MYBD was founded with a simple mission: to help businesses communicate their brand identity flawlessly through exceptional physical materials.
               </p>
               <p className="text-lg text-gray-600 leading-relaxed">
                 Over the years, we've evolved from a local print shop into a comprehensive corporate solutions provider, offering premium printing, bespoke graphic design, and high-end corporate gifting.

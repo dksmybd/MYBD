@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin, Globe } from "lucide-react";
 
 export function Footer() {
   return (
@@ -13,7 +13,7 @@ export function Footer() {
                 <div className="w-4 h-4 bg-secondary rounded-sm rotate-45 transform" />
               </div>
               <span className="text-2xl font-bold font-poppins text-white">
-                Print<span className="text-primary">&</span><span className="text-secondary">Gift</span>
+                MY<span className="text-secondary">BD</span>
               </span>
             </div>
             <p className="text-sm leading-relaxed text-gray-400">
@@ -62,15 +62,19 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
-                <span className="text-sm">123 Corporate Avenue, Business District, City 10001</span>
+                <span className="text-sm">Plot 704, 92, Aashirwad Apartments, IP Extension, Delhi - 110 092</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-secondary shrink-0" />
-                <span className="text-sm">+1 (555) 123-4567</span>
+                <span className="text-sm">+91 8287308878</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-secondary shrink-0" />
-                <span className="text-sm">hello@printandgift.com</span>
+                <span className="text-sm">Info@mybd.in</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Globe className="w-5 h-5 text-secondary shrink-0" />
+                <span className="text-sm">www.mybd.in</span>
               </li>
             </ul>
           </div>
@@ -79,7 +83,7 @@ export function Footer() {
         
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-gray-500">
-            &copy; {new Date().getFullYear()} Print & Gift Co. All rights reserved.
+            &copy; {new Date().getFullYear()} MYBD. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-gray-500">
             <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
