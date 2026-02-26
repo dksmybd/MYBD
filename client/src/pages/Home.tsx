@@ -339,11 +339,6 @@ export default function Home() {
               <h2 className="text-3xl md:text-4xl font-bold font-poppins mb-4">Latest Insights</h2>
               <p className="text-gray-600 text-lg">Stay updated with the latest trends in printing and corporate gifting.</p>
             </div>
-            <Link href="/blog">
-              <Button variant="outline" className="hidden md:flex rounded-full text-primary border-primary/20 hover:bg-primary/5">
-                View All Articles
-              </Button>
-            </Link>
           </div>
 
           <Carousel
@@ -387,6 +382,14 @@ export default function Home() {
               <CarouselNext className="relative inset-0 translate-y-0 h-10 w-10 border-gray-200 hover:bg-primary hover:text-white" />
             </div>
           </Carousel>
+
+          <div className="mt-12 flex justify-center">
+            <Link href="/blog">
+              <Button size="lg" className="rounded-full bg-primary hover:bg-primary/90 text-white px-8 h-12 font-medium shadow-sm">
+                View All Articles <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
