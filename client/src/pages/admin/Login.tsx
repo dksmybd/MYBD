@@ -2,22 +2,27 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { LockKeyhole } from "lucide-react";
+import { adminApi } from "@/lib/adminApi";
 
 export default function AdminLogin() {
   const [, setLocation] = useLocation();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    // This is a simple mockup login check since we don't have backend auth yet
-    if (username === "Admin" && password === "Varanasi@123") {
-      // Set a fake token in localStorage for mockup purposes
-      localStorage.setItem("admin_token", "true");
+    setLoading(true);
+    setError("");
+    try {
+      const data = await adminApi.login(username, password);
+      localStorage.setItem("admin_token", data.token);
       setLocation("/admin/dashboard");
-    } else {
+    } catch {
       setError("Invalid username or password");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -43,6 +48,7 @@ export default function AdminLogin() {
             <label className="text-sm font-medium text-gray-700">Username</label>
             <input 
               type="text" 
+              data-testid="input-username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               className="w-full h-12 px-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all bg-gray-50/50" 
@@ -54,7 +60,8 @@ export default function AdminLogin() {
           <div className="space-y-2">
             <label className="text-sm font-medium text-gray-700">Password</label>
             <input 
-              type="password" 
+              type="password"
+              data-testid="input-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full h-12 px-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all bg-gray-50/50" 
@@ -63,8 +70,13 @@ export default function AdminLogin() {
             />
           </div>
 
-          <Button type="submit" className="w-full h-12 bg-primary hover:bg-primary/90 text-white rounded-xl text-base font-medium mt-4">
-            Sign In
+          <Button 
+            type="submit" 
+            data-testid="button-login"
+            disabled={loading}
+            className="w-full h-12 bg-primary hover:bg-primary/90 text-white rounded-xl text-base font-medium mt-4"
+          >
+            {loading ? "Signing in..." : "Sign In"}
           </Button>
         </form>
       </div>
