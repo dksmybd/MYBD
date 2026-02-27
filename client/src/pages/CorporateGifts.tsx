@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, PenTool, Coffee, Smartphone, BookOpen, Gift } from "lucide-react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
+import { SeoHead } from "@/components/SeoHead";
 
 const iconMap: Record<string, any> = { Coffee, PenTool, Smartphone, BookOpen, Gift };
 
@@ -10,6 +11,7 @@ export default function CorporateGifts() {
 
   return (
     <div className="font-sans text-foreground bg-gray-50 min-h-screen">
+      <SeoHead page="corporate-gifts" />
       <section className="bg-secondary/10 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-block px-4 py-1.5 rounded-full bg-secondary/20 text-secondary font-semibold text-sm mb-6">

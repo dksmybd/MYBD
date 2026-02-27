@@ -1,7 +1,7 @@
 import { db } from "./db";
 import {
   adminUsers, services, products, corporateGifts,
-  testimonials, coreValues, blogPosts, faqs, siteSettings, pageContent
+  testimonials, coreValues, blogPosts, faqs, siteSettings, pageContent, pageSeo
 } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
@@ -90,6 +90,32 @@ export async function seedDatabase() {
     { page: "home", section: "hero", heading: "Elevate your brand with expert printing & gifting.", subheading: "Premium Corporate Solutions", body: "We provide end-to-end solutions for all your corporate needs—from high-quality commercial printing to bespoke graphic design and premium corporate gifts.", buttonText: "Explore Products", buttonLink: "/products", sortOrder: 1, isVisible: true },
     { page: "about", section: "hero", heading: "More than just a printing company.", subheading: "Our Story", body: "MYBD was founded with a simple mission: to help businesses communicate their brand identity flawlessly through exceptional physical materials.", sortOrder: 1, isVisible: true },
   ]);
+
+  // Social Media & Analytics settings
+  await db.insert(siteSettings).values([
+    { key: "facebook_url", value: "", label: "Facebook URL", group: "social" },
+    { key: "twitter_url", value: "", label: "Twitter / X URL", group: "social" },
+    { key: "instagram_url", value: "", label: "Instagram URL", group: "social" },
+    { key: "linkedin_url", value: "", label: "LinkedIn URL", group: "social" },
+    { key: "youtube_url", value: "", label: "YouTube URL", group: "social" },
+    { key: "whatsapp_number", value: "+91 8287308878", label: "WhatsApp Number", group: "social" },
+    { key: "google_analytics_id", value: "", label: "Google Analytics Measurement ID (e.g. G-XXXXXXXXXX)", group: "analytics" },
+    { key: "google_tag_manager_id", value: "", label: "Google Tag Manager ID (e.g. GTM-XXXXXXX)", group: "analytics" },
+  ]).onConflictDoNothing();
+
+  // Default Page SEO for all pages
+  const pages = [
+    { page: "home", metaTitle: "MYBD - Premium Printing, Design & Corporate Gifting", metaDescription: "Your one-stop solution for professional printing, graphic design, and premium corporate gifting in Delhi. High-quality business cards, brochures, banners & more.", metaKeywords: "printing, graphic design, corporate gifting, business cards, brochures, Delhi" },
+    { page: "about", metaTitle: "About MYBD - Our Story & Core Values", metaDescription: "Learn about MYBD's journey from a local print shop to a comprehensive corporate solutions provider. Our values of quality, speed, and precision guide everything we do.", metaKeywords: "about MYBD, printing company, corporate solutions, Delhi printer" },
+    { page: "products", metaTitle: "Printing Products - Business Cards, Brochures, Banners | MYBD", metaDescription: "Explore our comprehensive range of premium print products including business cards, marketing brochures, custom packaging, and large format banners.", metaKeywords: "business cards, brochures, flyers, banners, packaging, printing products" },
+    { page: "corporate-gifts", metaTitle: "Corporate Gifts - Premium Branded Merchandise | MYBD", metaDescription: "Discover our curated collection of premium corporate gifts including drinkware, executive pens, tech accessories, and leather notebooks with custom branding.", metaKeywords: "corporate gifts, branded merchandise, promotional items, gift boxes, executive gifts" },
+    { page: "faqs", metaTitle: "FAQs - Frequently Asked Questions | MYBD", metaDescription: "Find answers to common questions about our printing processes, design services, turnaround times, and corporate gifting options.", metaKeywords: "FAQ, printing questions, corporate gifting FAQ, design services" },
+    { page: "blog", metaTitle: "Blog - Printing & Design Insights | MYBD", metaDescription: "Stay updated with the latest trends, tips, and expert advice on commercial printing, graphic design, and corporate gifting strategies.", metaKeywords: "printing blog, design tips, corporate gifting trends, marketing materials" },
+    { page: "contact", metaTitle: "Contact Us - Get a Quote | MYBD", metaDescription: "Get in touch with MYBD for custom quotes on printing, design, and corporate gifting. Visit our Delhi office or send us a message.", metaKeywords: "contact MYBD, get quote, printing quote, Delhi printing company" },
+  ];
+  for (const p of pages) {
+    await db.insert(pageSeo).values(p).onConflictDoNothing();
+  }
 
   console.log("Database seeded successfully!");
 }

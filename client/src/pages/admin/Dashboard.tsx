@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useLocation, Link, Switch, Route } from "wouter";
-import { LayoutDashboard, FileText, Settings, Image as ImageIcon, MessageSquare, LogOut, Package, Users, Star, HelpCircle, Layers, PenTool, Gift } from "lucide-react";
+import { LayoutDashboard, FileText, Settings, Image as ImageIcon, MessageSquare, LogOut, Package, Users, Star, HelpCircle, Layers, PenTool, Gift, Search, Share2, BarChart3 } from "lucide-react";
 import { adminApi } from "@/lib/adminApi";
 import AdminCrudPage from "@/pages/admin/CrudPage";
 import AdminContactPage from "@/pages/admin/ContactPage";
+import AdminSeoPage from "@/pages/admin/SeoPage";
 
 function DashboardHome() {
   const [stats, setStats] = useState<any>({});
@@ -78,6 +79,7 @@ export default function AdminDashboard() {
     { icon: <HelpCircle className="w-5 h-5" />, label: "FAQs", path: "/admin/faqs" },
     { icon: <ImageIcon className="w-5 h-5" />, label: "Gallery", path: "/admin/gallery" },
     { icon: <MessageSquare className="w-5 h-5" />, label: "Contact Inquiries", path: "/admin/contacts" },
+    { icon: <Search className="w-5 h-5" />, label: "SEO Settings", path: "/admin/seo" },
     { icon: <Settings className="w-5 h-5" />, label: "Site Settings", path: "/admin/settings" },
   ];
 
@@ -287,6 +289,7 @@ export default function AdminDashboard() {
               />
             </Route>
             <Route path="/admin/contacts" component={AdminContactPage} />
+            <Route path="/admin/seo" component={AdminSeoPage} />
             <Route path="/admin/settings">
               <AdminCrudPage
                 resource="settings"

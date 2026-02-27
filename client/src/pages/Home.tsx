@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { useQuery } from "@tanstack/react-query";
+import { SeoHead } from "@/components/SeoHead";
 
 const iconMap: Record<string, any> = {
   Printer, PenTool, Gift, ShieldCheck, Zap, Target, Users,
@@ -25,6 +26,7 @@ export default function Home() {
 
   return (
     <div className="font-sans text-foreground">
+      <SeoHead page="home" />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gray-50 pt-16 md:pt-24 pb-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

@@ -203,6 +203,23 @@ export const insertContactSubmissionSchema = createInsertSchema(contactSubmissio
 export type InsertContactSubmission = z.infer<typeof insertContactSubmissionSchema>;
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;
 
+// Page SEO (per-page meta tags)
+export const pageSeo = pgTable("page_seo", {
+  id: serial("id").primaryKey(),
+  page: text("page").notNull().unique(),
+  metaTitle: text("meta_title"),
+  metaDescription: text("meta_description"),
+  metaKeywords: text("meta_keywords"),
+  ogTitle: text("og_title"),
+  ogDescription: text("og_description"),
+  ogImage: text("og_image"),
+  canonicalUrl: text("canonical_url"),
+});
+
+export const insertPageSeoSchema = createInsertSchema(pageSeo).omit({ id: true });
+export type InsertPageSeo = z.infer<typeof insertPageSeoSchema>;
+export type PageSeo = typeof pageSeo.$inferSelect;
+
 // Keep the old users table for compatibility
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),

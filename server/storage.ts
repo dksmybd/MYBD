@@ -14,6 +14,7 @@ import {
   faqs, type Faq, type InsertFaq,
   galleryImages, type GalleryImage, type InsertGalleryImage,
   contactSubmissions, type ContactSubmission, type InsertContactSubmission,
+  pageSeo, type PageSeo, type InsertPageSeo,
 } from "@shared/schema";
 
 export interface IStorage {
@@ -111,6 +112,12 @@ export interface IStorage {
   createContactSubmission(submission: InsertContactSubmission): Promise<ContactSubmission>;
   markContactAsRead(id: number): Promise<void>;
   deleteContactSubmission(id: number): Promise<void>;
+
+  // Page SEO
+  getAllPageSeo(): Promise<PageSeo[]>;
+  getPageSeo(page: string): Promise<PageSeo | undefined>;
+  upsertPageSeo(seo: InsertPageSeo): Promise<PageSeo>;
+  deletePageSeo(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -386,6 +393,27 @@ export class DatabaseStorage implements IStorage {
   }
   async deleteContactSubmission(id: number) {
     await db.delete(contactSubmissions).where(eq(contactSubmissions.id, id));
+  }
+
+  // Page SEO
+  async getAllPageSeo() {
+    return db.select().from(pageSeo);
+  }
+  async getPageSeo(page: string) {
+    const [seo] = await db.select().from(pageSeo).where(eq(pageSeo.page, page));
+    return seo;
+  }
+  async upsertPageSeo(seo: InsertPageSeo) {
+    const existing = await this.getPageSeo(seo.page);
+    if (existing) {
+      const [updated] = await db.update(pageSeo).set(seo).where(eq(pageSeo.page, seo.page)).returning();
+      return updated;
+    }
+    const [created] = await db.insert(pageSeo).values(seo).returning();
+    return created;
+  }
+  async deletePageSeo(id: number) {
+    await db.delete(pageSeo).where(eq(pageSeo.id, id));
   }
 }
 

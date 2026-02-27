@@ -16,8 +16,8 @@ Full-stack corporate website for MYBD (printing, graphic design, and corporate g
 │   ├── pages/           # 7 public pages + admin panel
 │   │   ├── Home.tsx, AboutUs.tsx, Products.tsx, CorporateGifts.tsx
 │   │   ├── FAQs.tsx, Blog.tsx, ContactUs.tsx
-│   │   └── admin/       # Login.tsx, Dashboard.tsx, CrudPage.tsx, ContactPage.tsx
-│   ├── components/      # Shared UI components (Layout, Navbar, Footer)
+│   │   └── admin/       # Login, Dashboard, CrudPage, ContactPage, SeoPage
+│   ├── components/      # Shared UI (Layout, Navbar, Footer, SeoHead, GoogleAnalytics)
 │   ├── lib/             # adminApi.ts, queryClient.ts
 │   └── assets/images/   # AI-generated images
 ├── server/
@@ -27,22 +27,28 @@ Full-stack corporate website for MYBD (printing, graphic design, and corporate g
 │   ├── db.ts            # Drizzle + pg pool
 │   └── seed.ts          # Initial data seeding
 └── shared/
-    └── schema.ts        # Drizzle ORM schema (13 tables)
+    └── schema.ts        # Drizzle ORM schema (14 tables)
 ```
 
 ## Database Tables
-admin_users, site_settings, page_content, sliders, services, products, corporate_gifts, testimonials, core_values, blog_posts, faqs, gallery_images, contact_submissions
+admin_users, site_settings, page_content, sliders, services, products, corporate_gifts, testimonials, core_values, blog_posts, faqs, gallery_images, contact_submissions, page_seo
+
+## Features
+- **Social Media Links:** Dynamic links (Facebook, Twitter/X, Instagram, LinkedIn, YouTube, WhatsApp) stored in site_settings, rendered in footer, editable via admin
+- **Google Analytics:** GA4 Measurement ID and GTM ID stored in site_settings, dynamically injected into page head
+- **Per-Page SEO:** page_seo table stores meta title, description, keywords, OG tags, canonical URL for each page; SeoHead component applies them dynamically
+- **Contact Form:** Saves to database, viewable in admin panel
 
 ## API Routes
-- **Public:** `/api/sliders`, `/api/services`, `/api/products`, `/api/corporate-gifts`, `/api/testimonials`, `/api/core-values`, `/api/blog-posts`, `/api/faqs`, `/api/gallery`, `/api/page-content/:page`, `/api/settings`, `POST /api/contact`
+- **Public:** `/api/sliders`, `/api/services`, `/api/products`, `/api/corporate-gifts`, `/api/testimonials`, `/api/core-values`, `/api/blog-posts`, `/api/faqs`, `/api/gallery`, `/api/page-content/:page`, `/api/page-seo/:page`, `/api/settings`, `POST /api/contact`
 - **Auth:** `POST /api/auth/login`
-- **Admin (Bearer token):** `/api/admin/{resource}` for full CRUD on all content types
+- **Admin (Bearer token):** `/api/admin/{resource}` for full CRUD on all content types + `/api/admin/page-seo`
 
 ## Admin Panel
 - URL: `/admin/login` → `/admin/dashboard`
 - Credentials: Username `Admin`, Password `Varanasi@123`
 - Token-based auth via `Authorization: Bearer admin-session-token`
-- Full CRUD for: Page Content, Sliders, Services, Products, Corporate Gifts, Testimonials, Core Values, Blog Posts, FAQs, Gallery, Contact Inquiries, Site Settings
+- Full CRUD for: Page Content, Sliders, Services, Products, Corporate Gifts, Testimonials, Core Values, Blog Posts, FAQs, Gallery, Contact Inquiries, SEO Settings, Site Settings (including social media & analytics)
 
 ## Company Info
 - Name: MYBD

@@ -6,6 +6,7 @@ import {
   insertCorporateGiftSchema, insertTestimonialSchema, insertCoreValueSchema,
   insertBlogPostSchema, insertFaqSchema, insertGalleryImageSchema,
   insertContactSubmissionSchema, insertPageContentSchema, insertSiteSettingSchema,
+  insertPageSeoSchema,
 } from "@shared/schema";
 import { z } from "zod";
 
@@ -331,6 +332,26 @@ export async function registerRoutes(
   });
   app.delete("/api/admin/contact-submissions/:id", requireAdmin, async (req, res) => {
     await storage.deleteContactSubmission(parseInt(req.params.id));
+    res.json({ message: "Deleted" });
+  });
+
+  // Public - Page SEO
+  app.get("/api/page-seo/:page", async (req, res) => {
+    const seo = await storage.getPageSeo(req.params.page);
+    res.json(seo || {});
+  });
+
+  // Admin - Page SEO CRUD
+  app.get("/api/admin/page-seo", requireAdmin, async (_req, res) => {
+    res.json(await storage.getAllPageSeo());
+  });
+  app.put("/api/admin/page-seo", requireAdmin, async (req, res) => {
+    const parsed = insertPageSeoSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ message: "Invalid data", errors: parsed.error.errors });
+    res.json(await storage.upsertPageSeo(parsed.data));
+  });
+  app.delete("/api/admin/page-seo/:id", requireAdmin, async (req, res) => {
+    await storage.deletePageSeo(parseInt(req.params.id));
     res.json({ message: "Deleted" });
   });
 

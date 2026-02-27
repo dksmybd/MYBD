@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MapPin, Phone, Mail, Clock, Send, Globe, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SeoHead } from "@/components/SeoHead";
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({ firstName: "", lastName: "", email: "", service: "", message: "" });
@@ -32,6 +33,7 @@ export default function ContactUs() {
 
   return (
     <div className="font-sans text-foreground bg-gray-50 min-h-screen">
+      <SeoHead page="contact" />
       <section className="bg-[#1f1e1c] py-20 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold font-poppins mb-6">Get in Touch</h1>

@@ -7,12 +7,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
+import { SeoHead } from "@/components/SeoHead";
 
 export default function FAQs() {
   const { data: faqs = [] } = useQuery({ queryKey: ["/api/faqs"], queryFn: () => fetch("/api/faqs").then(r => r.json()) });
 
   return (
     <div className="font-sans text-foreground bg-gray-50 min-h-screen">
+      <SeoHead page="faqs" />
       <section className="bg-secondary/10 py-20 text-center">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-bold font-poppins mb-6 text-[#1f1e1c]">Frequently Asked Questions</h1>

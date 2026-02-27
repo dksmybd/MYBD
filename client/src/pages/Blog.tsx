@@ -1,5 +1,6 @@
 import { ArrowRight, Calendar, User } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { SeoHead } from "@/components/SeoHead";
 
 export default function Blog() {
   const { data: posts = [] } = useQuery({ queryKey: ["/api/blog-posts"], queryFn: () => fetch("/api/blog-posts").then(r => r.json()) });
@@ -9,6 +10,7 @@ export default function Blog() {
 
   return (
     <div className="font-sans text-foreground bg-gray-50 min-h-screen">
+      <SeoHead page="blog" />
       <section className="bg-[#1f1e1c] py-20 text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-5xl font-bold font-poppins mb-6">Our Blog</h1>

@@ -1,5 +1,6 @@
 import { ShieldCheck, Zap, Target, Users } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { SeoHead } from "@/components/SeoHead";
 import aboutHeroImg from "@/assets/images/about-hero.png";
 import teamImg from "@/assets/images/team-collaboration.png";
 
@@ -14,6 +15,7 @@ export default function AboutUs() {
 
   return (
     <div className="font-sans text-foreground">
+      <SeoHead page="about" />
       <section className="relative overflow-hidden bg-gray-50 py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">

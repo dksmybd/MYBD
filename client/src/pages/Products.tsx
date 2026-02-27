@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, FileText, Package, Layout, Frame } from "lucide-react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
+import { SeoHead } from "@/components/SeoHead";
 
 const iconMap: Record<string, any> = { Layout, FileText, Package, Frame };
 
@@ -10,6 +11,7 @@ export default function Products() {
 
   return (
     <div className="font-sans text-foreground bg-gray-50 min-h-screen">
+      <SeoHead page="products" />
       <section className="bg-[#1f1e1c] py-20 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold font-poppins mb-6">Our Printing Products</h1>
