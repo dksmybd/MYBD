@@ -6,6 +6,9 @@ import {
 import { eq } from "drizzle-orm";
 
 export async function seedDatabase() {
+  // Always ensure social/analytics settings and page SEO exist
+  await ensureSettingsAndSeo();
+
   // Check if already seeded
   const existing = await db.select().from(adminUsers);
   if (existing.length > 0) return;
@@ -91,7 +94,11 @@ export async function seedDatabase() {
     { page: "about", section: "hero", heading: "More than just a printing company.", subheading: "Our Story", body: "MYBD was founded with a simple mission: to help businesses communicate their brand identity flawlessly through exceptional physical materials.", sortOrder: 1, isVisible: true },
   ]);
 
-  // Social Media & Analytics settings
+  console.log("Database seeded successfully!");
+}
+
+async function ensureSettingsAndSeo() {
+  // Social Media & Analytics settings - always insert if missing
   await db.insert(siteSettings).values([
     { key: "facebook_url", value: "", label: "Facebook URL", group: "social" },
     { key: "twitter_url", value: "", label: "Twitter / X URL", group: "social" },
@@ -103,7 +110,7 @@ export async function seedDatabase() {
     { key: "google_tag_manager_id", value: "", label: "Google Tag Manager ID (e.g. GTM-XXXXXXX)", group: "analytics" },
   ]).onConflictDoNothing();
 
-  // Default Page SEO for all pages
+  // Default Page SEO for all pages - always insert if missing
   const pages = [
     { page: "home", metaTitle: "MYBD - Premium Printing, Design & Corporate Gifting", metaDescription: "Your one-stop solution for professional printing, graphic design, and premium corporate gifting in Delhi. High-quality business cards, brochures, banners & more.", metaKeywords: "printing, graphic design, corporate gifting, business cards, brochures, Delhi" },
     { page: "about", metaTitle: "About MYBD - Our Story & Core Values", metaDescription: "Learn about MYBD's journey from a local print shop to a comprehensive corporate solutions provider. Our values of quality, speed, and precision guide everything we do.", metaKeywords: "about MYBD, printing company, corporate solutions, Delhi printer" },
@@ -116,6 +123,4 @@ export async function seedDatabase() {
   for (const p of pages) {
     await db.insert(pageSeo).values(p).onConflictDoNothing();
   }
-
-  console.log("Database seeded successfully!");
 }
