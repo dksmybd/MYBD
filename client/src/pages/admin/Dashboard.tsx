@@ -5,6 +5,7 @@ import { adminApi } from "@/lib/adminApi";
 import AdminCrudPage from "@/pages/admin/CrudPage";
 import AdminContactPage from "@/pages/admin/ContactPage";
 import AdminSeoPage from "@/pages/admin/SeoPage";
+import AdminAnalyticsPage from "@/pages/admin/AnalyticsPage";
 
 function DashboardHome() {
   const [stats, setStats] = useState<any>({});
@@ -80,6 +81,7 @@ export default function AdminDashboard() {
     { icon: <ImageIcon className="w-5 h-5" />, label: "Gallery", path: "/admin/gallery" },
     { icon: <MessageSquare className="w-5 h-5" />, label: "Contact Inquiries", path: "/admin/contacts" },
     { icon: <Search className="w-5 h-5" />, label: "SEO Settings", path: "/admin/seo" },
+    { icon: <BarChart3 className="w-5 h-5" />, label: "Google Analytics", path: "/admin/analytics" },
     { icon: <Settings className="w-5 h-5" />, label: "Site Settings", path: "/admin/settings" },
   ];
 
@@ -290,6 +292,7 @@ export default function AdminDashboard() {
             </Route>
             <Route path="/admin/contacts" component={AdminContactPage} />
             <Route path="/admin/seo" component={AdminSeoPage} />
+            <Route path="/admin/analytics" component={AdminAnalyticsPage} />
             <Route path="/admin/settings">
               <AdminCrudPage
                 resource="settings"
